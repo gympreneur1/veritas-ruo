@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veritas RUO</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  body { font-family: Inter, system-ui, sans-serif; margin: 0; }
+  .serif { font-family: 'Instrument Serif', Georgia, serif; }
+  #gateway { position: fixed; inset: 0; z-index: 9999; background: #f8fafc; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+  #app { display: none; }
+  #app.show { display: block; }
+  .chk { width: 18px; height: 18px; accent-color: #0f172a; }
+</style>
+</head>
+<body>
+<div id="gateway">
+  <div class="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+    <div class="text-center mb-6">
+      <div class="inline-flex w-12 h-12 bg-slate-900 text-white rounded-lg items-center justify-center font-semibold mb-3">VR</div>
+      <h1 class="serif text-3xl text-slate-900">Veritas RUO</h1>
+      <p class="text-sm text-slate-500 mt-1">Research Use Only</p>
+    </div>
+    <p class="text-sm text-slate-600 mb-5">Confirm all statements to continue.</p>
+    <div class="space-y-4 text-sm mb-6">
+      <label class="flex items-start gap-3 cursor-pointer">
+        <input type="checkbox" class="chk mt-0.5" onchange="updateBtn()">
+        <span>I am 21 years of age or older.</span>
+      </label>
+      <label class="flex items-start gap-3 cursor-pointer">
+        <input type="checkbox" class="chk mt-0.5" onchange="updateBtn()">
+        <span>I am a qualified researcher or laboratory professional.</span>
+      </label>
+      <label class="flex items-start gap-3 cursor-pointer">
+        <input type="checkbox" class="chk mt-0.5" onchange="updateBtn()">
+        <span>These materials are for laboratory research use only and not for human or veterinary consumption.</span>
+      </label>
+      <label class="flex items-start gap-3 cursor-pointer">
+        <input type="checkbox" class="chk mt-0.5" onchange="updateBtn()">
+        <span>I agree to the indemnification and hold-harmless terms.</span>
+      </label>
+    </div>
+    <button id="enterBtn" disabled onclick="enterSite()" class="w-full bg-slate-900 text-white py-3.5 rounded-xl font-medium disabled:opacity-30 disabled:cursor-not-allowed">Enter Site</button>
+  </div>
+</div>
+<div id="app">
+  <header class="border-b border-slate-200 bg-white sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2 font-semibold text-sm">
+        <span class="w-7 h-7 bg-slate-900 text-white rounded flex items-center justify-center text-xs">VR</span>
+        Veritas RUO
+      </div>
+      <nav class="hidden sm:flex gap-5 text-sm text-slate-600">
+        <a href="#" onclick="show('home');return false;" class="hover:text-black">Home</a>
+        <a href="#" onclick="show('catalog');return false;" class="hover:text-black">Catalog</a>
+        <a href="#" onclick="show('coa');return false;" class="hover:text-black">COAs</a>
+        <a href="#" onclick="show('about');return false;" class="hover:text-black">About</a>
+      </nav>
+      <button onclick="show('catalog')" class="sm:hidden text-sm font-medium">Catalog</button>
+    </div>
+  </header>
+  <main id="main" class="max-w-6xl mx-auto px-4 py-8"></main>
+  <footer class="border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+    © Veritas RUO · Research Use Only · Not for human or veterinary use
+  </footer>
+</div>
+<script>
+const products = [
+  {id:"ghk", name:"GHK", cat:"Metallopeptide", purity:"≥98%", mw:"340.4", img:"images/ghk.jpg", seq:"Gly-His-Lys", cas:"49557-75-7"},
+  {id:"epitalon", name:"Epitalon", cat:"Peptide", purity:"≥98%", mw:"368.4", img:"images/epitalon.jpg", seq:"Ac-Ala-Glu-Asp-Gly-NH2", cas:"307297-39-8"},
+  {id:"motsc", name:"MOTS-c", cat:"Mitochondrial", purity:"≥98%", mw:"1876.2", img:"images/motsc.jpg", seq:"MRWQEMGYIFYPRKLR", cas:"N/A"},
+  {id:"kisspeptin", name:"Kisspeptin-10", cat:"Peptide", purity:"≥98%", mw:"1302.5", img:"images/kisspeptin.jpg", seq:"YNWNSFGLRF-NH2", cas:"374675-21-5"},
+  {id:"ll37", name:"LL-37", cat:"Peptide", purity:"≥95%", mw:"4493.3", img:"images/ll37.jpg", seq:"LLGDFFRKSKEKIGKEFKRIVQRIKDFLRNLVPRTES", cas:"154947-66-7"},
+  {id:"bpc157", name:"BPC-157", cat:"Peptide", purity:"≥98%", mw:"1419.5", img:"images/bpc157.jpg", seq:"GEPPPGKPADDAGLV", cas:"137525-51-0"},
+  {id:"tb500", name:"TB-500", cat:"Peptide", purity:"≥98%", mw:"889.0", img:"images/tb500.jpg", seq:"LKKTETQ", cas:"885340-08-9"},
+  {id:"selank", name:"Selank", cat:"Peptide", purity:"≥98%", mw:"751.9", img:"images/selank.jpg", seq:"TKPRPGP", cas:"129954-34-3"},
+  {id:"semax", name:"Semax", cat:"Peptide", purity:"≥98%", mw:"813.9", img:"images/semax.jpg", seq:"MEHFPGP", cas:"80714-61-0"},
+  {id:"nad", name:"NAD+", cat:"Biochemical", purity:"≥98%", mw:"663.4", img:"images/nad.jpg", seq:"N/A", cas:"53-84-9"},
+  {id:"gsh", name:"Glutathione", cat:"Biochemical", purity:"≥98%", mw:"307.3", img:"images/gsh.jpg", seq:"GSH", cas:"70-18-8"},
+  {id:"ha", name:"Hyaluronic Acid", cat:"Biochemical", purity:"≥95%", mw:"Variable", img:"images/ha.jpg", seq:"Polysaccharide", cas:"9067-32-7"}
+];
+function updateBtn() {
+  const all = Array.from(document.querySelectorAll('.chk')).every(c => c.checked);
+  document.getElementById('enterBtn').disabled = !all;
+}
+function enterSite() {
+  document.getElementById('gateway').style.display = 'none';
+  document.getElementById('app').classList.add('show');
+  show('home');
+}
+function show(page, id) {
+  const m = document.getElementById('main');
+  if (page === 'home') {
+    m.innerHTML = `<div class="py-6 max-w-2xl"><p class="text-xs tracking-widest text-slate-500 uppercase">Laboratory Research Materials</p><h1 class="serif text-4xl sm:text-5xl mt-3 leading-tight">High-purity peptides for research use.</h1><p class="mt-5 text-slate-600">Analytically characterized materials for laboratory investigation only. Certificates of Analysis available for every lot.</p><div class="mt-8 flex flex-col sm:flex-row gap-3"><button onclick="show('catalog')" class="bg-slate-900 text-white px-6 py-3 rounded-xl font-medium">Browse Catalog</button><button onclick="show('coa')" class="border border-slate-300 px-6 py-3 rounded-xl font-medium">COA Library</button></div></div>`;
+  }
+  if (page === 'catalog') {
+    m.innerHTML = `<h1 class="serif text-3xl mb-6">Research Catalog</h1><div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">${products.map(p => `<div onclick="show('product','${p.id}')" class="border border-slate-200 rounded-xl overflow-hidden cursor-pointer active:bg-slate-50"><div class="aspect-square bg-slate-50 flex items-center justify-center p-3"><img src="${p.img}" class="max-h-full object-contain" alt="${p.name}"></div><div class="p-3"><div class="text-[10px] uppercase text-slate-500">${p.cat}</div><div class="font-semibold text-sm">${p.name}</div><div class="text-xs text-slate-500 mt-1">${p.purity}</div></div></div>`).join('')}</div>`;
+  }
+  if (page === 'product') {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    m.innerHTML = `<button onclick="show('catalog')" class="text-sm text-slate-500 mb-4">← Catalog</button><div class="grid md:grid-cols-2 gap-8"><div class="border border-slate-200 rounded-xl bg-slate-50 flex items-center justify-center aspect-square p-6"><img src="${p.img}" class="max-h-64 object-contain" alt="${p.name}"></div><div><div class="text-xs uppercase text-slate-500">${p.cat}</div><h1 class="serif text-3xl mt-1">${p.name}</h1><div class="mt-5 grid grid-cols-2 gap-3 text-sm"><div><div class="text-xs text-slate-500">CAS</div>${p.cas}</div><div><div class="text-xs text-slate-500">MW</div>${p.mw} Da</div><div><div class="text-xs text-slate-500">Purity</div>${p.purity}</div><div><div class="text-xs text-slate-500">Lot</div>VER-2026-${p.id.slice(0,3).toUpperCase()}</div></div><div class="mt-5"><div class="text-xs text-slate-500 mb-1">Sequence</div><div class="font-mono text-xs bg-slate-100 p-3 rounded break-all">${p.seq}</div></div><div class="mt-5 p-4 bg-slate-100 rounded-xl text-xs text-slate-600">Research Use Only. Not for human or veterinary consumption. COA available on request for this lot.</div></div></div>`;
+  }
+  if (page === 'coa') {
+    m.innerHTML = `<h1 class="serif text-3xl mb-2">COA Library</h1><p class="text-slate-500 text-sm mb-6">Lot-specific Certificates of Analysis. Request with product name and lot number.</p><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">${products.map(p => `<div class="border border-slate-200 rounded-xl p-4"><div class="text-xs text-slate-500">${p.cat}</div><div class="font-semibold">${p.name}</div><div class="text-xs text-slate-500 mt-2">Lot VER-2026-${p.id.slice(0,3).toUpperCase()} · ${p.purity}</div><div class="text-xs text-emerald-600 mt-2">Available on request</div></div>`).join('')}</div>`;
+  }
+  if (page === 'about') {
+    m.innerHTML = `<h1 class="serif text-3xl mb-4">About</h1><p class="text-slate-600 max-w-xl">Veritas RUO supplies high-purity synthetic peptides and laboratory materials exclusively for qualified research use. All products are for laboratory research only.</p><div class="mt-6 p-4 border border-slate-200 rounded-xl text-sm max-w-xl"><strong>Research Use Only.</strong> Not for human or veterinary consumption.</div>`;
+  }
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
