@@ -68,18 +68,36 @@
 </div>
 <script>
 const products = [
-  {id:"ghk", name:"GHK", cat:"Metallopeptide", purity:"≥98%", mw:"340.4", img:"images/ghk.jpg", seq:"Gly-His-Lys", cas:"49557-75-7"},
-  {id:"epitalon", name:"Epitalon", cat:"Peptide", purity:"≥98%", mw:"368.4", img:"images/epitalon.jpg", seq:"Ac-Ala-Glu-Asp-Gly-NH2", cas:"307297-39-8"},
-  {id:"motsc", name:"MOTS-c", cat:"Mitochondrial", purity:"≥98%", mw:"1876.2", img:"images/motsc.jpg", seq:"MRWQEMGYIFYPRKLR", cas:"N/A"},
-  {id:"kisspeptin", name:"Kisspeptin-10", cat:"Peptide", purity:"≥98%", mw:"1302.5", img:"images/kisspeptin.jpg", seq:"YNWNSFGLRF-NH2", cas:"374675-21-5"},
-  {id:"ll37", name:"LL-37", cat:"Peptide", purity:"≥95%", mw:"4493.3", img:"images/ll37.jpg", seq:"LLGDFFRKSKEKIGKEFKRIVQRIKDFLRNLVPRTES", cas:"154947-66-7"},
+  {id:"adamax", name:"Adamax", cat:"Peptide", purity:"≥98%", mw:"N/A", img:"images/adamax.jpg", seq:"N/A", cas:"N/A"},
+  {id:"adipotide", name:"Adipotide", cat:"Peptide", purity:"≥98%", mw:"N/A", img:"images/adipotide.jpg", seq:"N/A", cas:"N/A"},
+  {id:"ahkcu", name:"AHK-Cu", cat:"Metallopeptide", purity:"≥98%", mw:"N/A", img:"images/ahkcu.jpg", seq:"Ala-His-Lys-Cu", cas:"N/A"},
+  {id:"aicar", name:"AICAR", cat:"Biochemical", purity:"≥98%", mw:"N/A", img:"images/aicar.jpg", seq:"N/A", cas:"2627-69-2"},
   {id:"bpc157", name:"BPC-157", cat:"Peptide", purity:"≥98%", mw:"1419.5", img:"images/bpc157.jpg", seq:"GEPPPGKPADDAGLV", cas:"137525-51-0"},
-  {id:"tb500", name:"TB-500", cat:"Peptide", purity:"≥98%", mw:"889.0", img:"images/tb500.jpg", seq:"LKKTETQ", cas:"885340-08-9"},
+  {id:"cerebrolysin", name:"Cerebrolysin", cat:"Peptide", purity:"≥95%", mw:"Variable", img:"images/cerebrolysin.jpg", seq:"Peptide complex", cas:"N/A"},
+  {id:"dsip", name:"DSIP", cat:"Peptide", purity:"≥98%", mw:"849.0", img:"images/dsip.jpg", seq:"WAGGDASGE", cas:"62568-57-4"},
+  {id:"epitalon", name:"Epitalon", cat:"Peptide", purity:"≥98%", mw:"368.4", img:"images/epitalon.jpg", seq:"Ac-Ala-Glu-Asp-Gly-NH2", cas:"307297-39-8"},
+  {id:"ghk", name:"GHK", cat:"Metallopeptide", purity:"≥98%", mw:"340.4", img:"images/ghk.jpg", seq:"Gly-His-Lys", cas:"49557-75-7"},
+  {id:"glow", name:"Glow", cat:"Peptide", purity:"≥98%", mw:"N/A", img:"images/glow.jpg", seq:"N/A", cas:"N/A"},
+  {id:"gsh", name:"Glutathione", cat:"Biochemical", purity:"≥98%", mw:"307.3", img:"images/gsh.jpg", seq:"GSH", cas:"70-18-8"},
+  {id:"ha", name:"Hyaluronic Acid", cat:"Biochemical", purity:"≥95%", mw:"Variable", img:"images/ha.jpg", seq:"Polysaccharide", cas:"9067-32-7"},
+  {id:"humanin", name:"Humanin", cat:"Mitochondrial", purity:"≥98%", mw:"2687.2", img:"images/humanin.jpg", seq:"MAPRGFSCLLLLTSEIDLPVKRRA", cas:"N/A"},
+  {id:"kisspeptin", name:"Kisspeptin-10", cat:"Peptide", purity:"≥98%", mw:"1302.5", img:"images/kisspeptin.jpg", seq:"YNWNSFGLRF-NH2", cas:"374675-21-5"},
+  {id:"kpv", name:"KPV", cat:"Peptide", purity:"≥98%", mw:"342.4", img:"images/kpv.jpg", seq:"Lys-Pro-Val", cas:"N/A"},
+  {id:"ll37", name:"LL-37", cat:"Peptide", purity:"≥95%", mw:"4493.3", img:"images/ll37.jpg", seq:"LLGDFFRKSKEKIGKEFKRIVQRIKDFLRNLVPRTES", cas:"154947-66-7"},
+  {id:"motsc", name:"MOTS-c", cat:"Mitochondrial", purity:"≥98%", mw:"1876.2", img:"images/motsc.jpg", seq:"MRWQEMGYIFYPRKLR", cas:"N/A"},
+  {id:"nad", name:"NAD+", cat:"Biochemical", purity:"≥98%", mw:"663.4", img:"images/nad.jpg", seq:"N/A", cas:"53-84-9"},
+  {id:"pe2228", name:"PE-22-28", cat:"Peptide", purity:"≥98%", mw:"N/A", img:"images/pe2228.jpg", seq:"N/A", cas:"N/A"},
+  {id:"pinealon", name:"Pinealon", cat:"Peptide", purity:"≥98%", mw:"N/A", img:"images/pinealon.jpg", seq:"EDR", cas:"N/A"},
   {id:"selank", name:"Selank", cat:"Peptide", purity:"≥98%", mw:"751.9", img:"images/selank.jpg", seq:"TKPRPGP", cas:"129954-34-3"},
   {id:"semax", name:"Semax", cat:"Peptide", purity:"≥98%", mw:"813.9", img:"images/semax.jpg", seq:"MEHFPGP", cas:"80714-61-0"},
-  {id:"nad", name:"NAD+", cat:"Biochemical", purity:"≥98%", mw:"663.4", img:"images/nad.jpg", seq:"N/A", cas:"53-84-9"},
-  {id:"gsh", name:"Glutathione", cat:"Biochemical", purity:"≥98%", mw:"307.3", img:"images/gsh.jpg", seq:"GSH", cas:"70-18-8"},
-  {id:"ha", name:"Hyaluronic Acid", cat:"Biochemical", purity:"≥95%", mw:"Variable", img:"images/ha.jpg", seq:"Polysaccharide", cas:"9067-32-7"}
+  {id:"snap8", name:"SNAP-8", cat:"Peptide", purity:"≥98%", mw:"N/A", img:"images/snap8.jpg", seq:"N/A", cas:"N/A"},
+  {id:"ta1", name:"Thymosin Alpha-1", cat:"Peptide", purity:"≥98%", mw:"3108.0", img:"images/ta1.jpg", seq:"N/A", cas:"62304-98-7"},
+  {id:"tb500frag", name:"TB-500 Fragment", cat:"Peptide", purity:"≥98%", mw:"889.0", img:"images/tb500frag.jpg", seq:"LKKTETQ", cas:"885340-08-9"},
+  {id:"thymalin", name:"Thymalin", cat:"Peptide", purity:"≥95%", mw:"Variable", img:"images/thymalin.jpg", seq:"Thymic complex", cas:"N/A"},
+  {id:"thymosin", name:"Thymosin Beta-4", cat:"Peptide", purity:"≥98%", mw:"4963.5", img:"images/thymosin.jpg", seq:"N/A", cas:"77591-33-4"},
+  {id:"vesugen", name:"Vesugen", cat:"Peptide", purity:"≥98%", mw:"N/A", img:"images/vesugen.jpg", seq:"N/A", cas:"N/A"},
+  {id:"vilon", name:"Vilon", cat:"Peptide", purity:"≥98%", mw:"N/A", img:"images/vilon.jpg", seq:"N/A", cas:"N/A"},
+  {id:"vip", name:"VIP", cat:"Peptide", purity:"≥98%", mw:"3326.8", img:"images/vip.jpg", seq:"N/A", cas:"37221-79-7"}
 ];
 function updateBtn() {
   const all = Array.from(document.querySelectorAll('.chk')).every(c => c.checked);
